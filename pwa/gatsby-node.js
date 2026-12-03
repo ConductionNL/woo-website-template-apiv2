@@ -37,11 +37,26 @@ exports.onCreateDevServer = ({ app }) => {
   }
 };
 
-exports.onCreateWebpackConfig = ({ stage, actions, getConfig }) => {
+exports.onCreateWebpackConfig = ({ stage, actions, getConfig, plugins }) => {
   const config = getConfig();
 
   if (config.optimization) {
     config.optimization.minimize = false;
+  }
+
+  if (stage === "build-javascript") {
+    // No source maps in production, only to keep the build small: the source
+    // is open source and public on GitHub, so hiding it is not the point
+    config.devtool = false;
+
+    // Tell anyone reading the shipped bundles where the full source lives
+    config.plugins.push(
+      plugins.banner({
+        banner:
+          "woo-website-template-apiv2 is open source (EUPL-1.2). The full source code is public at https://github.com/ConductionNL/woo-website-template-apiv2",
+        test: /\.js$/,
+      }),
+    );
   }
 
   if (stage === "develop" || stage === "build-javascript") {
