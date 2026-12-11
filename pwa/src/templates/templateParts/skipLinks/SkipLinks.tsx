@@ -11,7 +11,7 @@ export const SkipLinks: React.FC = () => {
   const { gatsbyContext } = useGatsbyContext();
 
   return (
-    <div role="navigation" aria-label="skip">
+    <div role="navigation" aria-label="skip" className={styles.container}>
       {/* Only the homepage has a #filters target; rendering the link elsewhere
           would leave a skip-link pointing at nothing (WCAG 2.4.1 / axe skip-link) */}
       {/* withPrefix: the homepage is "/<repo>/" on path-prefixed deploys */}
