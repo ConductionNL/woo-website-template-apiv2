@@ -1,3 +1,9 @@
+/* Utrecht's SkipLink wraps each link in a bare <p>. The link itself is fixed
+   off-screen, so the empty <p>'s default margin would push the page down. */
+.container p {
+  margin: 0;
+}
+
 .skipLink {
   width: var(--utrecht-skip-link-width);
   font-weight: var(--utrecht-skip-link-font-weight);
