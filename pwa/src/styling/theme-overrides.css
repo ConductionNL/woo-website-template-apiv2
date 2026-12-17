@@ -45,6 +45,13 @@ svg.octicon {
   text-align: var(--utrecht-table-header-cell-text-align, start);
 }
 
+/* Card header date top margin. The conduction CardHeaderDate component only
+   has a margin-block-end token; this adds the matching start token. The
+   fallback keeps the <div>'s default 0 for themes without the token. */
+[class*="CardHeader-module--date"] {
+  margin-block-start: var(--conduction-card-header-date-margin-block-start, 0);
+}
+
 /* Focus glow on textboxes — driven by the --utrecht-textbox-focus-box-shadow
    design token, inert by default. @utrecht/textbox-css has no box-shadow
    support at all, so this is the only way the token reaches the component.
