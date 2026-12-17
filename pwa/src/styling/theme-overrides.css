@@ -36,7 +36,10 @@ svg.octicon {
     [aria-disabled="true"],
     .utrecht-button--disabled
   ) {
-  text-decoration: var(--utrecht-button-primary-action-hover-text-decoration, none);
+  text-decoration: var(
+    --utrecht-button-primary-action-hover-text-decoration,
+    none
+  );
 }
 
 /* Table header cell alignment. @utrecht/table-css hard-codes start; the
