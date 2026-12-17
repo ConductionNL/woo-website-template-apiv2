@@ -1,0 +1,182 @@
+version = 1
+SPDX-PackageName = "woo-website-template-apiv2"
+SPDX-PackageSupplier = "Conduction B.V. <info@conduction.nl>"
+SPDX-PackageDownloadLocation = "https://github.com/ConductionNL/woo-website-template-apiv2"
+
+# REUSE / SPDX declaration, in the same shape as OpenRegister's REUSE.toml.
+#
+# HOW PRECEDENCE WORKS HERE (REUSE spec 3.3). When several tables match a file,
+# the LAST matching table in this file wins. `precedence = "closest"` means a
+# file's OWN header beats the table (the table only fills gaps);
+# `precedence = "override"` means the table beats the header. The blanket comes
+# first and uses `closest`; every third-party block after it uses `override`,
+# because these formats cannot carry a header (.png, .jpg, .eps) or a header
+# would be an edit to someone else's artwork (.svg).
+#
+# Add a third-party file? Add its block here first, then run `reuse lint` —
+# otherwise the blanket silently claims it as Conduction's EUPL work.
+
+# ---------------------------------------------------------------------------
+# Repo-wide default: everything Conduction wrote, in whatever format.
+# ---------------------------------------------------------------------------
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Conduction B.V. <info@conduction.nl>"
+SPDX-License-Identifier = "EUPL-1.2"
+
+# ---------------------------------------------------------------------------
+# Third party. NOT ours — each block names its rights holder.
+# ---------------------------------------------------------------------------
+
+# Material Design Icons (Pictogrammers). The path in img/app.svg and
+# img/app-dark.svg is `mdiBookOpenPageVariant` from @mdi/js verbatim, and
+# nothing else — no Conduction artwork in these two files.
+[[annotations]]
+path = [
+    "img/app.svg",
+    "img/app-dark.svg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Austin Andrews and the Pictogrammers contributors, https://pictogrammers.com/library/mdi/"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The same MDI glyph placed inside Conduction's hexagon (the `<polygon>`): the
+# glyph stays Apache-2.0, the hexagon and the composition are EUPL-1.2. The PNG
+# is the raster export of the SVG.
+[[annotations]]
+path = [
+    "img/app-store.svg",
+    "img/app-store.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "Austin Andrews and the Pictogrammers contributors, https://pictogrammers.com/library/mdi/",
+    "2026 Conduction B.V. <info@conduction.nl>",
+]
+SPDX-License-Identifier = "Apache-2.0 AND EUPL-1.2"
+
+# Our patch against Gatsby (MIT, pwa/node_modules/gatsby/LICENSE). Its context
+# lines are Gatsby's code, the changes are ours.
+[[annotations]]
+path = "pwa/patches/gatsby+*.patch"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "2015 Gatsbyjs, https://github.com/gatsbyjs/gatsby",
+    "2026 Conduction B.V. <info@conduction.nl>",
+]
+SPDX-License-Identifier = "MIT AND EUPL-1.2"
+
+# Logos of the participating suppliers, as listed in the README's "Deelnemende
+# leveranciers" table (commit 16fe0670), which also gives each owner's URL.
+# Conduction's own logos stay under the blanket.
+[[annotations]]
+path = "docs/logos/acato_*"
+precedence = "override"
+SPDX-FileCopyrightText = "Acato, https://acato.nl/"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "docs/logos/io_*"
+precedence = "override"
+SPDX-FileCopyrightText = "iO, https://www.drupalvoorgemeenten.nl/"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "docs/logos/notubiz_*"
+precedence = "override"
+SPDX-FileCopyrightText = "NotuBiz, https://www.notubiz.nl/"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "docs/logos/opengemeente_*"
+precedence = "override"
+SPDX-FileCopyrightText = "OpenGemeenten, https://www.opengemeenten.nl/"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "docs/logos/sim_*"
+precedence = "override"
+SPDX-FileCopyrightText = "SIM Groep, https://www.simgroep.nl/"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "docs/logos/xxllnc_*"
+precedence = "override"
+SPDX-FileCopyrightText = "xxllnc, https://xxllnc.nl/"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+# Dimpact's architecture diagrams of the generic Woo publication platform,
+# quoted in docs/partners/POC-check.md. image-1.png is the less detailed
+# variant of the same diagram (same layout, layers and notation).
+[[annotations]]
+path = [
+    "docs/partners/dimpact_architectuur_publicatieplatform.png",
+    "docs/partners/image-1.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Dimpact, https://www.dimpact.nl/"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+# Jumbotron images of the municipalities. As in ConductionNL/woo-website-assets,
+# the imagery carries the municipality's visual identity, which remains its
+# property.
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronAlbrandswaard.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Albrandswaard"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronBarendrecht.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Barendrecht"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronBuren.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Buren"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronHoekscheWaard.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Hoeksche Waard"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronLansingerland.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Lansingerland"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronRidderkerk.png"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Ridderkerk"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronRijssenHolten.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Rijssen-Holten"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronStedeBroec.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Stede Broec"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronTexel.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Texel"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+[[annotations]]
+path = "pwa/src/assets/jumbotron/jumbotronWaddinxveen.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "Gemeente Waddinxveen"
+SPDX-License-Identifier = "LicenseRef-Proprietary"

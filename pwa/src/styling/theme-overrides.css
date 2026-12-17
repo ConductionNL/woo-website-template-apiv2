@@ -29,6 +29,32 @@ svg.octicon {
   scale: 1;
 }
 
+/* Primary button hover underline. @utrecht/button-css has no text-decoration
+   token; the fallback keeps the component's own value for other themes. */
+.utrecht-button--primary-action:hover:not(
+    :disabled,
+    [aria-disabled="true"],
+    .utrecht-button--disabled
+  ) {
+  text-decoration: var(
+    --utrecht-button-primary-action-hover-text-decoration,
+    none
+  );
+}
+
+/* Table header cell alignment. @utrecht/table-css hard-codes start; the
+   fallback keeps that for themes without the token. */
+.utrecht-table .utrecht-table__header-cell {
+  text-align: var(--utrecht-table-header-cell-text-align, start);
+}
+
+/* Card header date top margin. The conduction CardHeaderDate component only
+   has a margin-block-end token; this adds the matching start token. The
+   fallback keeps the <div>'s default 0 for themes without the token. */
+[class*="CardHeader-module--date"] {
+  margin-block-start: var(--conduction-card-header-date-margin-block-start, 0);
+}
+
 /* Focus glow on textboxes — driven by the --utrecht-textbox-focus-box-shadow
    design token, inert by default. @utrecht/textbox-css has no box-shadow
    support at all, so this is the only way the token reaches the component.
